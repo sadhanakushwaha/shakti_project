@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SHAKTI – NitiGrid 3.0 | AI Energy & Climate Platform</title>
+
+    <!-- Google Fonts & Icons -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Roboto:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Chart.js for charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* ===== THEME & VARS ===== */
+        :root {
+            --neon: #39FF14;
+            --blue: #0ab4ff;
+            --purple: #8a2fff;
+            --bg-dark: #04050a;
+            --card-dark: rgba(16, 26, 43, 0.85);
+            --glass: rgba(255, 255, 255, 0.04);
+            --glass-2: rgba(255, 255, 255, 0.02);
+            --text-light: #e6f5ff;
+            --accent: linear-gradient(90deg, var(--blue), var(--neon));
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(180deg, #030412, #061027 60%);
+            color: var(--text-light);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            position: fixed;
+            left: 0;
+            top: 0;
+            right: 0;
+            z-index: 1200;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 28px;
+            backdrop-filter: blur(8px);
+            background: rgba(2, 6, 12, 0.45);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .logo {
+            font-family: 'Montserrat';
+            font-weight: 700;
+            color: var(--neon);
+            font-size: 20px;
+            letter-spacing: 0.6px;
+            text-shadow: 0 0 12px rgba(57, 255, 20, 0.18);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #eaf6ff;
+            padding: 6px 8px;
+            border-radius: 6px;
+            transition: all .18s;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: black;
+            background: var(--neon);
+            box-shadow: 0 6px 24px rgba(57, 255, 20, 0.08);
+        }
+
+        .btn-cta {
+            background: var(--neon);
+            color: #001F3F;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        .btn-ghost {
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 6px 12px;
+            border-radius: 10px;
+            color: var(--text-light);
+            background: transparent;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            height: 88vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 20px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(2, 8, 20, 0.2), rgba(2, 8, 20, 0.7));
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            max-width: 1100px;
+            z-index: 5;
+        }
+
+        .h-title {
+            font-family: 'Montserrat';
+            font-size: 48px;
+            line-height: 1.02;
+            margin: 0 0 12px;
+            text-shadow: 0 4px 32px rgba(10, 180, 255, 0.06);
+        }
+
+        .h-sub {
+            font-size: 18px;
+            opacity: 0.95;
+            margin: 0 auto 20px;
+            max-width: 800px;
+            color: #cfeeff;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 18px;
+        }
+
+        /* floating grid background */
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(rgba(10, 180, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(10, 180, 255, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px, 200px 200px;
+            transform: scale(1.08) rotate(2deg);
+            opacity: 0.8;
+        }
+
+        /* ===== SECTIONS & CARDS ===== */
+        section {
+            padding: 72px 28px;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Montserrat';
+            font-size: 26px;
+            color: var(--blue);
+            text-align: center;
+            margin-bottom: 8px;
+            text-shadow: 0 0 12px rgba(10, 180, 255, 0.06);
+        }
+
+        .section-sub {
+            color: #cfeeff;
+            text-align: center;
+            max-width: 900px;
+            margin: 8px auto 28px;
+            opacity: 0.95;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 8px 36px rgba(2, 8, 20, 0.6);
+            transition: transform .24s, box-shadow .24s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(10, 180, 255, 0.06);
+        }
+
+        .card h4 {
+            margin: 0 0 8px;
+            font-size: 15px;
+            color: #dff7ff;
+        }
+
+        .big-num {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--neon);
+            letter-spacing: 0.6px;
+            display: inline-block;
+        }
+
+        /* small helper */
+        .muted {
+            color: #9fc6d8;
+            font-size: 14px;
+        }
+
+        /* ===== DASHBOARD CHARTS AREA ===== */
+        .dash-row {
+            display: flex;
+            gap: 18px;
+            align-items: stretch;
+            margin-top: 18px;
+        }
+
+        .dash-left {
+            flex: 1 1 60%;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .dash-right {
+            flex: 0 0 360px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .spark {
+            height: 120px;
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        /* ===== ECOVIGIL ===== */
+        .eco-grid {
+            display: flex;
+            gap: 14px;
+            justify-content: space-between;
+        }
+
+        .eco-card {
+            flex: 1;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        /* ===== PRAGYA CHAT ===== */
+        .pragya-panel {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 3px solid var(--neon);
+            background: linear-gradient(120deg, var(--blue), var(--neon));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #001f3f;
+            font-weight: 900;
+            font-size: 28px;
+            box-shadow: 0 20px 80px rgba(10, 180, 255, 0.08);
+        }
+
+        .bubble {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border-radius: 14px;
+            padding: 18px;
+            max-width: 640px;
+            box-shadow: 0 8px 40px rgba(2, 8, 20, 0.6);
+            animation: float 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* ===== COINS / GAMIFICATION ===== */
+        .coin {
+            width: 72px;
+            height: 72px;
+            border-radius: 18px;
+            background: linear-gradient(90deg, var(--neon), var(--blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #001f3f;
+            font-size: 20px;
+            box-shadow: 0 12px 36px rgba(57, 255, 20, 0.08);
+        }
+
+        /* ===== PRICING ===== */
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .price-card {
+            padding: 22px;
+            border-radius: 12px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        /* ===== BLOG ===== */
+        .blog-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            padding: 36px 18px;
+            text-align: center;
+            color: #9fc6d8;
+            margin-top: 36px;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        /* ===== MODALS ===== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .modal {
+            width: 420px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 20px 60px rgba(2, 8, 20, 0.7);
+        }
+
+        .modal input,
+        .modal select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: transparent;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .modal h3 {
+            margin: 0 0 12px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width:980px) {
+            .grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dash-row {
+                flex-direction: column;
+            }
+
+            .dash-right {
+                flex: 1;
+            }
+
+            .grid-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width:640px) {
+            nav {
+                padding: 12px 14px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: inline-flex;
+                gap: 10px;
+            }
+
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 120px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">SHAKTI · NitiGrid 3.0</div>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#ecovigil">EcoVigil</a>
+            <a href="#pragya">Pragya</a>
+            <a href="#coins">Vidyut Coins</a>
+            <a href="#smartgrid">Smart Grid</a>
+            <a href="#microgrid">Microgrid</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#blog">Blog</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <div style="display:flex; gap:10px; align-items:center;">
+            <button class="btn-ghost" id="openLogin">Login</button>
+            <button class="btn-cta" id="openRegister">Get Started</button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero" id="home">
+        <div class="bg-grid" aria-hidden="true"></div>
+        <div class="hero-inner container">
+            <h1 class="h-title">AI-powered Energy & Climate Intelligence for Urban India</h1>
+            <p class="h-sub">Predict demand, reduce household energy waste, and reward sustainable behaviour — all
+                through one intelligent platform.</p>
+            <div class="hero-cta">
+                <button class="btn-cta"
+                    onclick="document.querySelector('#pricing').scrollIntoView({behavior:'smooth'})">Join Pilot</button>
+                <button class="btn-ghost"
+                    onclick="document.querySelector('#dashboard').scrollIntoView({behavior:'smooth'})">View
+                    Dashboard</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- LIVE DASHBOARD -->
+    <section id="dashboard">
+        <div class="container">
+            <div class="section-title">Live Energy Dashboard</div>
+            <div class="section-sub">Simulated real-time view — charts use mock data and front-end logic (no backend).
+            </div>
+
+            <div class="dash-row">
+                <div class="dash-left">
+                    <div class="card">
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <div>
+                                <h4>Neighborhood Load (kW)</h4>
+                                <div class="muted">Real-time estimated load across enrolled homes</div>
+                            </div>
+                            <div style="text-align:right;">
+                                <div class="big-num" id="liveLoad">0.0 kW</div>
+                                <div class="muted">Updated every 3s</div>
+                            </div>
+                        </div>
+
+                        <canvas id="loadChart" height="140"></canvas>
+                    </div>
+
+                    <div class="card" style="margin-top:14px;">
+                        <h4>Daily Consumption Profile</h4>
+                        <canvas id="profileChart" height="120"></canvas>
+                    </div>
+                </div>
+
+                <div class="dash-right">
+                    <div class="card">
+                        <h4>Today's Consumption</h4>
+                        <div class="big-num" id="todayKwh">— kWh</div>
+                        <div class="muted">Household averaged</div>
+                    </div>
+
+                    <div class="card">
+                        <h4>Energy Saved</h4>
+                        <div class="big-num" id="savedKwh">— kWh</div>
+                        <div class="muted">Compared to baseline</div>
+                    </div>
+
+                    <div class="card">
+                        <h4>Households Connected</h4>
+                        <div class="big-num" id="homesConnected">—</div>
+                        <div class="muted">Pilot participants</div>
+                    </div>
+
+                    <div class="card">
+                        <h4>CO₂ Reduced</h4>
+                        <div class="big-num" id="co2Reduced">— kg</div>
+                        <div class="muted">Estimated savings</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ECOVIGIL -->
+    <section id="ecovigil" style="background:linear-gradient(180deg, rgba(10,20,30,0.25), transparent);">
+        <div class="container">
+            <div class="section-title">EcoVigil — Climate & Air Intelligence</div>
+            <div class="section-sub">Integrates weather & AQI insights to adjust energy advice and detect efficiency
+                loss due to climate factors.</div>
+
+            <div class="eco-grid" style="margin-top:18px;">
+                <div class="eco-card card">
+                    <h4>AQI</h4>
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <div class="big-num" id="aqiVal">178</div>
+                        <div>
+                            <div class="muted">Unhealthy — consider air purifier</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="eco-card card">
+                    <h4>Temperature</h4>
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <div class="big-num" id="tempVal">32°C</div>
+                        <div class="muted">Heat advisory active</div>
+                    </div>
+                </div>
+
+                <div class="eco-card card">
+                    <h4>Humidity</h4>
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <div class="big-num" id="humVal">68%</div>
+                        <div class="muted">Affects AC efficiency</div>
+                    </div>
+                </div>
+
+                <div class="eco-card card">
+                    <h4>Heat Index</h4>
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <div class="big-num" id="hiVal">41°C</div>
+                        <div class="muted">Higher energy draws expected</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDYUT PRAGYA (AI BRAIN) -->
+    <section id="pragya">
+        <div class="container">
+            <div class="section-title">VIDYUT PRAGYA — AI Energy Brain</div>
+            <div class="section-sub">Predictive load forecasting, appliance scheduling suggestions, and automated
+                optimization rules — demonstrated here with front-end logic.</div>
+
+            <div class="grid-2" style="display:grid; grid-template-columns: 1fr 420px; gap:18px; margin-top:18px;">
+                <div class="card">
+                    <h4>Load Prediction (Next 24h)</h4>
+                    <div class="muted">Simple moving-average prediction shown for demonstration (replace with ML model
+                        in backend).</div>
+                    <canvas id="predChart" height="140"></canvas>
+                    <div style="margin-top:12px;">
+                        <button class="btn-ghost" onclick="simulateForecast()">Simulate Forecast</button>
+                        <button class="btn-ghost" onclick="applyAutoSchedule()">Apply Auto-Schedule (demo)</button>
+                    </div>
+                </div>
+
+                <div class="card"
+                    style="padding:18px; display:flex; flex-direction:column; gap:14px; align-items:center;">
+                    <div class="avatar"
+                        style="width:120px;height:120px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#001f3f;background:linear-gradient(90deg,var(--blue),var(--neon)); box-shadow:0 12px 48px rgba(10,180,255,0.06); font-size:34px;">
+                        P</div>
+                    <div style="text-align:center;">
+                        <h4>Pragya — AI Assistant</h4>
+                        <p class="muted">Personalized suggestions & explainable actions</p>
+                    </div>
+
+                    <div class="bubble" id="pragyaBubble"><strong>Pragya:</strong> Start by shifting your geyser usage
+                        by 30 minutes during off-peak.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDYUT COINS -->
+    <section id="coins" style="background:linear-gradient(180deg, rgba(8,10,15,0.25), transparent);">
+        <div class="container">
+            <div class="section-title">Vidyut Coins — Gamified Rewards</div>
+            <div class="section-sub">Earn coins for verified energy reductions, appliance upgrades and participating in
+                community events.</div>
+
+            <div class="grid-4" style="margin-top:18px;">
+                <div class="card" style="display:flex;align-items:center;justify-content:space-between;">
+                    <div>
+                        <h4>Your Balance</h4>
+                        <div class="big-num" id="coinBalance">420</div>
+                        <div class="muted">Coins redeemable for vouchers or bill credits</div>
+                    </div>
+                    <div class="coin">420</div>
+                </div>
+
+                <div class="card">
+                    <h4>Weekly Goal</h4>
+                    <p class="muted">Reduce consumption by 10%</p>
+                    <div style="height:12px;background:#081a29;border-radius:8px;margin-top:10px;">
+                        <div id="goalBar"
+                            style="height:12px;background:linear-gradient(90deg,var(--neon),var(--blue));width:42%;border-radius:8px;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>Leaderboard</h4>
+                    <p class="muted">Top performing households</p>
+                    <ol style="margin:8px 0 0 18px;color:#bfeaff;">
+                        <li>RWA - Block A — 12.5%</li>
+                        <li>MG Road Flats — 11.2%</li>
+                        <li>Sunrise Towers — 10.9%</li>
+                    </ol>
+                </div>
+
+                <div class="card">
+                    <h4>Redeem</h4>
+                    <p class="muted">Use coins for UPI cashback, local merchant discounts or bill credit.</p>
+                    <button class="btn-cta" onclick="redeemCoins()">Redeem Coins</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SMART GRID SYNC -->
+    <section id="smartgrid">
+        <div class="container">
+            <div class="section-title">Smart Grid Sync</div>
+            <div class="section-sub">Aligns household schedules with Time-of-Day (ToD) tariffs to minimize costs and
+                reduce grid peaks.</div>
+
+            <div class="grid-2" style="margin-top:18px;">
+                <div class="card">
+                    <h4>ToD Optimizer (Demo)</h4>
+                    <div class="muted">Enter current ToD prices (₹/kWh) to see recommended schedule shifts.</div>
+
+                    <div style="display:flex; gap:8px; margin-top:12px;">
+                        <input id="todPeak" type="number" placeholder="Peak price (₹/kWh)"
+                            style="flex:1;padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text-light);"
+                            value="12">
+                        <input id="todOff" type="number" placeholder="Off-peak (₹/kWh)"
+                            style="flex:1;padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text-light);"
+                            value="6">
+                        <button class="btn-ghost" onclick="optimizeSchedule()">Optimize</button>
+                    </div>
+
+                    <div id="scheduleResult" style="margin-top:12px;" class="muted"></div>
+                </div>
+
+                <div class="card">
+                    <h4>Auto-Schedule Rules</h4>
+                    <ul class="muted">
+                        <li>Shift washing machine, dishwasher to off-peak</li>
+                        <li>Pre-cool rooms before peak, then run Eco set</li>
+                        <li>Delay EV charge until off-peak (if possible)</li>
+                    </ul>
+                    <button class="btn-ghost" onclick="applyAutoSchedule()">Apply demo schedule</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MICROGRID & SOLAR trading -->
+    <section id="microgrid" style="background:linear-gradient(180deg, rgba(2,6,12,0.3), transparent);">
+        <div class="container">
+            <div class="section-title">Community Microgrid & Solar Sharing</div>
+            <div class="section-sub">Simulated microgrid: surplus solar can be shared locally and monetized as community
+                credits.</div>
+
+            <div class="grid-3" style="margin-top:18px;">
+                <div class="card">
+                    <h4>Solar Surplus</h4>
+                    <p class="muted">Today's surplus (kWh)</p>
+                    <div class="big-num" id="solarSurplus">24.8</div>
+                </div>
+
+                <div class="card">
+                    <h4>Community Credits</h4>
+                    <p class="muted">Credits available for redistribution</p>
+                    <div class="big-num" id="communityCredits">₹1,420</div>
+                </div>
+
+                <div class="card">
+                    <h4>P2P Requests</h4>
+                    <p class="muted">Open buy requests in neighborhood</p>
+                    <ul class="muted" style="margin:8px 0 0 18px;">
+                        <li>House #24 — 3.5 kWh</li>
+                        <li>House #11 — 2.0 kWh</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+        <div class="container">
+            <div class="section-title">Pricing & Plans</div>
+            <div class="section-sub">Freemium & subscription plans for households and utilities.</div>
+
+            <div class="price-grid" style="display:flex; gap:18px; margin-top:18px; justify-content:center;">
+                <div class="price-card card" style="width:300px;">
+                    <h4>Free</h4>
+                    <div class="muted">Basic monitoring</div>
+                    <ul class="muted" style="margin-top:12px;">
+                        <li>Live monitoring</li>
+                        <li>Basic Eco alerts</li>
+                        <li>Community leaderboard</li>
+                    </ul>
+                    <div style="margin-top:12px;"><button class="btn-ghost">Get Free</button></div>
+                </div>
+
+                <div class="price-card card"
+                    style="width:300px; border:2px solid rgba(57,255,20,0.12); box-shadow: 0 12px 48px rgba(57,255,20,0.04);">
+                    <h4>Pro</h4>
+                    <div class="muted">Predictive AI & automation</div>
+                    <div style="font-size:20px; font-weight:700; color:var(--neon); margin-top:8px;">₹99 / month</div>
+                    <ul class="muted" style="margin-top:12px;">
+                        <li>AI forecasts</li>
+                        <li>Auto-scheduling</li>
+                        <li>Coin bonuses</li>
+                    </ul>
+                    <div style="margin-top:12px;"><button class="btn-cta"
+                            onclick="alert('Subscribe demo - frontend only')">Subscribe</button></div>
+                </div>
+
+                <div class="price-card card" style="width:300px;">
+                    <h4>Enterprise</h4>
+                    <div class="muted">Utility & city plans</div>
+                    <ul class="muted" style="margin-top:12px;">
+                        <li>API & integrations</li>
+                        <li>Custom analytics</li>
+                        <li>Pilot support</li>
+                    </ul>
+                    <div style="margin-top:12px;"><button class="btn-ghost">Contact Sales</button></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog">
+        <div class="container">
+            <div class="section-title">Insights & Blog</div>
+            <div class="section-sub">Short articles about demand response, energy efficiency and climate.</div>
+
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:18px;">
+                <div class="card blog-card">
+                    <img src="https://images.unsplash.com/photo-1561414927-6a8a2f5f1b6d?auto=format&fit=crop&w=800&q=60"
+                        alt="blog1">
+                    <h4>Why Demand Response Matters</h4>
+                    <p class="muted">How neighbourhood flexibility can cut costs and emissions.</p>
+                    <button class="btn-ghost" onclick="alert('Open article (demo)')">Read</button>
+                </div>
+                <div class="card blog-card">
+                    <img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=800&q=60"
+                        alt="blog2">
+                    <h4>AI for Energy Forecasting</h4>
+                    <p class="muted">An approachable walkthrough of load prediction basics.</p>
+                    <button class="btn-ghost" onclick="alert('Open article (demo)')">Read</button>
+                </div>
+                <div class="card blog-card">
+                    <img src="https://images.unsplash.com/photo-1509390167896-7b5e3d5b1b2f?auto=format&fit=crop&w=800&q=60"
+                        alt="blog3">
+                    <h4>Solar Sharing 101</h4>
+                    <p class="muted">How microgrids and P2P solar trading works.</p>
+                    <button class="btn-ghost" onclick="alert('Open article (demo)')">Read</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT / FOOTER -->
+    <footer id="contact">
+        <div class="container"
+            style="display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;">
+            <div>
+                <div style="font-weight:700;color:var(--neon);font-size:18px;">SHAKTI · NitiGrid 3.0</div>
+                <div class="muted" style="max-width:420px; margin-top:6px;">AI-driven energy & climate intelligence
+                    platform for urban India — demo frontend.</div>
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:center;">
+                <div class="muted">Follow</div>
+                <a class="muted" href="#" title="twitter"><i class="fab fa-twitter"></i></a>
+                <a class="muted" href="#" title="linkedin"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+
+        <div style="text-align:center; margin-top:18px; color:#8fbfdc; font-size:13px;">© 2025 SHAKTI – NitiGrid 3.0 •
+            Demo Frontend Only</div>
+    </footer>
+
+    <!-- LOGIN & REGISTER MODALS (FRONTEND ONLY) -->
+    <div id="loginModal" class="modal-backdrop" style="display:none;">
+        <div class="modal">
+            <h3>Login</h3>
+            <input id="loginEmail" placeholder="Email" />
+            <input id="loginPass" placeholder="Password" type="password" />
+            <div style="display:flex;gap:8px;justify-content:flex-end;">
+                <button class="btn-ghost" onclick="closeLogin()">Cancel</button>
+                <button class="btn-cta" onclick="demoLogin()">Login</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal-backdrop" style="display:none;">
+        <div class="modal">
+            <h3>Create account</h3>
+            <input id="regName" placeholder="Full name" />
+            <input id="regEmail" placeholder="Email" />
+            <input id="regPass" placeholder="Password" type="password" />
+            <div style="display:flex;gap:8px;justify-content:flex-end;">
+                <button class="btn-ghost" onclick="closeRegister()">Cancel</button>
+                <button class="btn-cta" onclick="demoRegister()">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================
+           FRONTEND LOGIC & MOCK DATA
+           All calculations run in browser only
+           ========================= */
+
+        (function init() {
+            // initial mock values
+            state.homes = 320;
+            state.todayKwh = 3.2;        // per household average
+            state.savedKwh = 0.36;       // kWh saved
+            state.co2PerKwh = 0.82;      // kg CO2 per kWh (approx. grid avg)
+            state.coins = 420;
+            state.solarSurplus = 24.8;
+            state.communityCredits = 1420;
+
+            // render initial numbers
+            updateSummaryCards();
+            initCharts();
+            startLiveLoadSimulation();
+        })();
+
+        /* ----------------- State ----------------- */
+        const state = {
+            homes: 0,
+            liveLoadSeries: [],
+            todayKwh: 0,
+            savedKwh: 0,
+            coinBalance: 0,
+            co2PerKwh: 0.82,
+            solarSurplus: 0,
+            communityCredits: 0
+        };
+
+        /* ----------------- Helper: energy calculations ----------------- */
+        /**
+         * calculateEnergy(kW, hours) -> returns kWh
+         */
+        function calculateEnergy(kW, hours) {
+            return (kW * hours);
+        }
+
+        /**
+         * calculateWaste(actual_kwh, optimal_kwh) -> returns wasted kWh
+         */
+        function calculateWaste(actual, optimal) {
+            return Math.max(0, actual - optimal);
+        }
+
+        /**
+         * estimateCO2(kwh) -> kg CO2
+         */
+        function estimateCO2(kwh) {
+            return +(kwh * state.co2PerKwh).toFixed(2);
+        }
+
+        /* ----------------- Summary cards update ----------------- */
+        function updateSummaryCards() {
+            document.getElementById('homesConnected').innerText = state.homes;
+            document.getElementById('todayKwh').innerText = (state.todayKwh).toFixed(2) + ' kWh';
+            document.getElementById('savedKwh').innerText = state.savedKwh.toFixed(2) + ' kWh';
+            document.getElementById('co2Reduced').innerText = estimateCO2(state.savedKwh) + ' kg';
+            document.getElementById('coinBalance').innerText = state.coins;
+            document.getElementById('solarSurplus').innerText = state.solarSurplus.toFixed(1);
+            document.getElementById('communityCredits').innerText = '₹' + state.communityCredits;
+        }
+
+        /* ----------------- Charts: Load & Profile ----------------- */
+        let loadChart, profileChart, predChart;
+
+        function initCharts() {
+            // Load chart (live)
+            const ctx = document.getElementById('loadChart').getContext('2d');
+            const labels = Array.from({ length: 24 }, (_, i) => (i) + ':00');
+            const data = { labels, datasets: [{ label: 'kW', data: labels.map(() => randomBetween(0.6, 1.8)), borderColor: 'rgba(10,180,255,0.9)', backgroundColor: 'rgba(10,180,255,0.06)', tension: 0.32, fill: true }] };
+            loadChart = new Chart(ctx, { type: 'line', data, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } } });
+
+            // Daily profile
+            const ctx2 = document.getElementById('profileChart').getContext('2d');
+            const profileData = [0.8, 0.7, 0.6, 0.6, 0.8, 1.3, 1.8, 2.2, 2.6, 2.9, 3.1, 3.0, 2.8, 2.6, 2.4, 2.5, 2.7, 3.0, 3.2, 3.4, 3.0, 2.4, 1.6, 1.0];
+            profileChart = new Chart(ctx2, { type: 'bar', data: { labels: Array.from({ length: 24 }, (_, i) => i + ':00'), datasets: [{ label: 'kWh', data: profileData, backgroundColor: 'rgba(57,255,20,0.12)', borderColor: 'rgba(57,255,20,0.6)', borderWidth: 1 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } } });
+
+            // Prediction chart
+            const ctx3 = document.getElementById('predChart').getContext('2d');
+            predChart = new Chart(ctx3, { type: 'line', data: { labels: Array.from({ length: 24 }, (_, i) => i + ':00'), datasets: [{ label: 'Predicted kW', data: Array(24).fill(0).map(() => randomBetween(0.7, 3.2)), borderColor: 'rgba(138,47,255,0.9)', backgroundColor: 'rgba(138,47,255,0.06)', tension: 0.36, fill: true }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } } });
+        }
+
+        /* ----------------- Live load simulation ----------------- */
+        function startLiveLoadSimulation() {
+            // initialize series
+            state.liveLoadSeries = Array.from({ length: 24 }, () => randomBetween(0.7, 3.2));
+            // update display every 3 seconds
+            setInterval(() => {
+                const newVal = +(randomBetween(0.6, 3.6)).toFixed(2);
+                state.liveLoadSeries.push(newVal);
+                if (state.liveLoadSeries.length > 24) state.liveLoadSeries.shift();
+                // update chart
+                loadChart.data.datasets[0].data = [...state.liveLoadSeries];
+                loadChart.update();
+                document.getElementById('liveLoad').innerText = newVal.toFixed(2) + ' kW';
+                // update daily numbers for demo
+                state.todayKwh = +(randomBetween(2.6, 4.2)).toFixed(2);
+                state.savedKwh = +(randomBetween(0.2, 0.6)).toFixed(2);
+                state.coins = Math.max(0, state.coins + Math.round(randomBetween(-2, 4)));
+                updateSummaryCards();
+            }, 3000);
+        }
+
+        /* ----------------- Utilities ----------------- */
+        function randomBetween(min, max) { return Math.random() * (max - min) + min; }
+
+        /* ----------------- Forecast simulation (simple moving average) ----------------- */
+        function simulateForecast() {
+            // simple forecast example: next 24 hour = moving average + noise
+            const base = loadChart.data.datasets[0].data;
+            const avg = base.reduce((s, n) => s + n, 0) / base.length;
+            const forecast = Array.from({ length: 24 }, (_, i) => +(avg + Math.sin(i / 3) * 0.4 + randomBetween(-0.3, 0.3)).toFixed(2));
+            predChart.data.datasets[0].data = forecast;
+            predChart.update();
+            document.getElementById('pragyaBubble').innerHTML = '<strong>Pragya:</strong> Forecast simulated — peak expected around ' + forecast.indexOf(Math.max(...forecast)) + ':00';
+        }
+
+        /* ----------------- Auto-schedule logic (demo) ----------------- */
+        function applyAutoSchedule() {
+            // Demo: choose appliances to shift to off-peak
+            // This is front-end pseudo-logic to illustrate behavior
+            const schedule = [
+                { device: 'Washing Machine', from: '19:00', to: '23:00' },
+                { device: 'EV Charge', from: '20:30', to: '02:00' },
+                { device: 'Water Heater', from: '07:30', to: '06:30' } // pre-heat
+            ];
+            document.getElementById('pragyaBubble').innerHTML = '<strong>Pragya:</strong> Auto-schedule applied: Washing Machine -> 23:00, EV -> Off-peak, Geyser pre-heat at 6:30.';
+            document.getElementById('scheduleResult').innerHTML = '<div class="muted">Auto-schedule applied (demo). Devices will run during lower tariff hours where possible.</div>';
+        }
+
+        /* ----------------- ToD optimizer (frontend demo) ----------------- */
+        function optimizeSchedule() {
+            const peak = parseFloat(document.getElementById('todPeak').value) || 12;
+            const off = parseFloat(document.getElementById('todOff').value) || 6;
+            // very simple recommendation - shift high loads when peak/off ratio > 1.5
+            const ratio = peak / off;
+            let msg = '';
+            if (ratio > 1.5) {
+                msg = `Peak price ₹${peak}/kWh > Off-peak ₹${off}/kWh. Recommend shifting heavy loads (washing, EV charge) to off-peak.`;
+            } else {
+                msg = `Difference small (ratio ${ratio.toFixed(2)}). Consider minor shifts for savings.`;
+            }
+            document.getElementById('scheduleResult').innerHTML = '<div class="muted">' + msg + '</div>';
+        }
+
+        /* ----------------- Redeem / coin logic (frontend demo) ----------------- */
+        function redeemCoins() {
+            if (state.coins < 100) { alert('Not enough coins. Earn more by participating in DR events.'); return; }
+            const redeemed = 100;
+            state.coins -= redeemed;
+            state.communityCredits += Math.round(redeemed * 0.5);
+            alert('Redeemed 100 coins for ₹50 local credit (demo).');
+            updateSummaryCards();
+        }
+
+        /* ----------------- Simple auth UI (frontend-only demo) ----------------- */
+        document.getElementById('openLogin').addEventListener('click', () => document.getElementById('loginModal').style.display = 'flex');
+        document.getElementById('openRegister').addEventListener('click', () => document.getElementById('registerModal').style.display = 'flex');
+
+        function closeLogin() { document.getElementById('loginModal').style.display = 'none'; }
+        function closeRegister() { document.getElementById('registerModal').style.display = 'none'; }
+
+        function demoLogin() {
+            const email = document.getElementById('loginEmail').value;
+            if (!email) { alert('Enter email (demo)'); return; }
+            closeLogin();
+            alert('Logged in (demo): ' + email);
+        }
+
+        function demoRegister() {
+            const name = document.getElementById('regName').value || 'User';
+            closeRegister();
+            alert('Account created (demo): ' + name);
+        }
+
+        /* ----------------- Dark mode toggle (simple) ----------------- */
+        let dark = true;
+        const toggleBtn = document.createElement('button');
+        toggleBtn.style = 'position:fixed;right:14px;bottom:14px;padding:10px;border-radius:12px;border:none;background:linear-gradient(90deg,var(--blue),var(--neon));color:#001f3f;font-weight:800;z-index:1500;cursor:pointer;';
+        toggleBtn.innerText = 'Toggle Theme';
+        toggleBtn.onclick = toggleTheme;
+        document.body.appendChild(toggleBtn);
+
+        function toggleTheme() {
+            dark = !dark;
+            if (!dark) {
+                document.body.style.background = '#f6fbff';
+                document.body.style.color = '#001a2a';
+                // invert a few elements for light mode effect (very simple)
+                document.querySelectorAll('.card').forEach(c => { c.style.background = 'linear-gradient(180deg, rgba(0,0,0,0.03), rgba(0,0,0,0.01))'; c.style.border = '1px solid rgba(2,8,20,0.03)'; c.style.boxShadow = 'none'; });
+            } else {
+                document.body.style.background = 'linear-gradient(180deg,#030412,#061027 60%)';
+                document.body.style.color = '#e6f5ff';
+                document.querySelectorAll('.card').forEach(c => { c.style.background = 'linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))'; c.style.border = '1px solid rgba(255,255,255,0.04)'; });
+            }
+        }
+
+        /* ----------------- Smooth scroll for nav anchors ----------------- */
+        document.querySelectorAll('nav a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                const id = a.getAttribute('href');
+                document.querySelector(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+    </script>
+</body>
+
+</html>
